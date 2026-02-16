@@ -1,0 +1,30 @@
+.filtersBar {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  padding: 12px 20px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.filterGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filterGroup label {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.filterGroup input,
+.filterGroup select {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+.searchIcon {
+  color: #64748b;
+}
