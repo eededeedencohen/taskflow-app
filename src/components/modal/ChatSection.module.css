@@ -1,0 +1,38 @@
+.chatSection {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.chatList {
+  height: 100px;
+  overflow-y: auto;
+  margin: 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 5px;
+}
+
+.chatMsg {
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px 10px;
+  border-radius: 6px;
+  border-right: 3px solid var(--accent);
+}
+
+.chatMsg strong {
+  color: var(--primary);
+}
+
+.chatInput {
+  display: flex;
+  gap: 8px;
+}
+
+.chatInput input {
+  flex: 1;
+}
