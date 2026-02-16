@@ -1,0 +1,82 @@
+.mainContainer {
+  padding: 80px 20px 20px;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--bg-dark);
+}
+
+.tableWrapper {
+  padding: 0;
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 12px 15px;
+  text-align: right;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.table th:hover {
+  color: #e2e8f0;
+}
+
+.table td {
+  padding: 12px 15px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  vertical-align: middle;
+}
+
+.table tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.overdue {
+  border-right: 3px solid #ef4444;
+}
+
+.overdue td:nth-child(5) {
+  color: #f87171;
+  font-weight: bold;
+}
+
+.depTag {
+  display: inline-block;
+  background: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  margin: 2px;
+}
+
+.noResults {
+  text-align: center;
+  padding: 40px 20px;
+  color: #64748b;
+  font-size: 1rem;
+}
+
+.taskName {
+  font-weight: bold;
+}
+
+.taskDesc {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 250px;
+}
