@@ -2,8 +2,8 @@
   position: absolute;
   z-index: 9999;
   width: 160px;
-  background: #1e293b;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
   overflow: hidden;
@@ -12,7 +12,7 @@
 .menuItem {
   padding: 12px 15px;
   font-size: 0.9rem;
-  color: #e2e8f0;
+  color: var(--text-secondary);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -21,11 +21,11 @@
 }
 
 .menuItem:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--bg-hover);
 }
 
 .deleteItem {
-  color: #ef4444;
+  color: var(--danger);
 }
 
 .deleteItem:hover {

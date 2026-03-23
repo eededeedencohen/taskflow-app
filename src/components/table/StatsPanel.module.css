@@ -1,0 +1,182 @@
+.statsPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* ── Cards Grid ── */
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.statCard {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 18px 14px 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  animation: cardSlideUp 0.6s ease-out both;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  backdrop-filter: blur(12px);
+}
+
+.statCard:hover {
+  transform: translateY(-4px) scale(1.03);
+  border-color: var(--card-color);
+  box-shadow:
+    0 0 20px rgba(var(--card-glow), 0.2),
+    0 0 60px rgba(var(--card-glow), 0.08);
+}
+
+.cardGlow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--card-color), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.statCard:hover .cardGlow {
+  opacity: 1;
+}
+
+.cardIcon {
+  font-size: 1.3rem;
+  color: var(--card-color);
+  margin-bottom: 2px;
+  filter: drop-shadow(0 0 6px rgba(var(--card-glow), 0.5));
+}
+
+.cardValue {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardLabel {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  letter-spacing: 0.5px;
+}
+
+.pulse {
+  animation: cardSlideUp 0.6s ease-out both, dangerPulse 2s ease-in-out infinite 1s;
+}
+
+/* ── Progress Bar ── */
+.progressSection {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 16px 20px;
+  backdrop-filter: blur(12px);
+  animation: cardSlideUp 0.6s ease-out 0.6s both;
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.progressLabel {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progressLabel i {
+  color: var(--primary);
+}
+
+.progressPercent {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--success-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.progressTrack {
+  position: relative;
+  height: 8px;
+  background: var(--border-subtle);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #4ade80);
+  border-radius: 4px;
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.4);
+}
+
+.progressScanline {
+  display: none;
+}
+
+.progressSub {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  text-align: left;
+}
+
+/* ── Keyframes ── */
+@keyframes cardSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dangerPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(var(--card-glow), 0);
+  }
+  50% {
+    box-shadow: 0 0 20px 4px rgba(var(--card-glow), 0.25);
+  }
+}
+
+@keyframes scanline {
+  from { left: -100%; }
+  to { left: 200%; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .cardsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cardsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

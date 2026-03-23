@@ -1,23 +1,18 @@
 import SubtaskItem from './SubtaskItem';
+import styles from './SubtaskList.module.css';
 
 export default function SubtaskList({ subtasks, onToggle, onRemove, onEdit }) {
   if (!subtasks || subtasks.length === 0) {
     return (
-      <div style={{ textAlign: 'center', color: '#64748b', fontSize: '0.8rem', padding: '10px' }}>
+      <div className={styles.empty}>
+        <i className={`fas fa-clipboard-list ${styles.emptyIcon}`}></i>
         אין משימות משנה
       </div>
     );
   }
 
   return (
-    <div style={{
-      background: 'rgba(0, 0, 0, 0.2)',
-      border: '1px solid rgba(255, 255, 255, 0.1)',
-      borderRadius: '8px',
-      padding: '10px',
-      maxHeight: '150px',
-      overflowY: 'auto',
-    }}>
+    <div className={styles.list}>
       {subtasks.map((sub, index) => (
         <SubtaskItem
           key={sub._id || index}
