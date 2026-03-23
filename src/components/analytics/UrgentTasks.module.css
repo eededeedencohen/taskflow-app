@@ -1,0 +1,99 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  animation: itemSlide 0.4s ease-out both;
+}
+
+.item:hover {
+  background: rgba(var(--primary-rgb), 0.04);
+}
+
+.accentBar {
+  width: 3px;
+  height: 32px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  flex-shrink: 0;
+}
+
+.itemContent {
+  flex: 1;
+  overflow: hidden;
+}
+
+.itemName {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 3px;
+}
+
+.itemMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+}
+
+.deadlineBadge {
+  font-weight: 600;
+}
+
+.dateBadge {
+  color: var(--text-dim);
+}
+
+.groupBadge {
+  color: var(--primary-light);
+  background: rgba(var(--primary-rgb), 0.1);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.arrow {
+  color: var(--text-ghost);
+  font-size: 0.65rem;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.item:hover .arrow {
+  transform: translateX(-3px);
+  color: var(--text-dim);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 20px;
+  color: var(--success);
+  font-size: 0.85rem;
+}
+
+.empty i {
+  font-size: 1.5rem;
+  opacity: 0.6;
+}
+
+@keyframes itemSlide {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
