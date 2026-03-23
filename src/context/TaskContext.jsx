@@ -64,6 +64,38 @@ export function TaskProvider({ children }) {
     return updated;
   }, []);
 
+  // --- Fire-and-forget variants for graph operations ---
+
+  const createTaskFast = useCallback((taskData) => {
+    const tempId = 'temp-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+    const tempTask = {
+      _id: tempId,
+      ...taskData,
+      dependencies: [],
+      subtasks: taskData.subtasks || [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    setTasks((prev) => [...prev, tempTask]);
+    taskApi.createTask(taskData).then((newTask) => {
+      setTasks((prev) => prev.map((t) => (t._id === tempId ? newTask : t)));
+    }).catch(() => {});
+  }, []);
+
+  const deleteTaskFast = useCallback((id) => {
+    setTasks((prev) => {
+      const filtered = prev.filter((t) => t._id !== id);
+      return filtered.map((t) => ({
+        ...t,
+        dependencies: (t.dependencies || []).filter((d) => {
+          const depId = typeof d === 'object' ? d._id : d;
+          return depId !== id;
+        }),
+      }));
+    });
+    taskApi.deleteTask(id).catch(() => {});
+  }, []);
+
   // --- Fire-and-forget operations (update context immediately, send to server in background) ---
 
   const updatePosition = useCallback((taskId, x, y) => {
@@ -85,6 +117,15 @@ export function TaskProvider({ children }) {
     );
     // Fire-and-forget
     taskApi.bulkUpdatePositions(positions).catch(() => {});
+  }, []);
+
+  const updateGroupName = useCallback((taskIds, groupName) => {
+    setTasks((prev) =>
+      prev.map((t) =>
+        taskIds.includes(t._id) ? { ...t, groupName } : t
+      )
+    );
+    taskApi.bulkUpdateGroupNames(taskIds, groupName).catch(() => {});
   }, []);
 
   const addDependency = useCallback((taskId, dependencyId) => {
@@ -123,6 +164,33 @@ export function TaskProvider({ children }) {
     taskApi.removeDependency(taskId, depId).catch(() => {});
   }, []);
 
+  const updateSubtaskBoard = useCallback((taskId, subtaskId, data) => {
+    // Update context immediately
+    setTasks((prev) =>
+      prev.map((t) => {
+        if (t._id !== taskId) return t;
+        return {
+          ...t,
+          subtasks: (t.subtasks || []).map((s) => {
+            if (s._id !== subtaskId) return s;
+            const updated = { ...s };
+            if (data.boardStatus !== undefined) updated.boardStatus = data.boardStatus;
+            if (data.priority !== undefined) updated.priority = data.priority;
+            if (data.estimatedHours !== undefined) updated.estimatedHours = data.estimatedHours;
+            if (data.boardStatus === 'done') updated.isCompleted = true;
+            else if (data.boardStatus && s.isCompleted) updated.isCompleted = false;
+            if (data.addNote) {
+              updated.notes = [...(s.notes || []), { text: data.addNote, createdAt: new Date().toISOString() }];
+              delete updated.addNote;
+            }
+            return updated;
+          }),
+        };
+      })
+    );
+    taskApi.updateSubtaskBoard(taskId, subtaskId, data).catch(() => {});
+  }, []);
+
   // --- Modal ---
 
   const openModal = useCallback((taskId) => {
@@ -145,13 +213,17 @@ export function TaskProvider({ children }) {
         isModalOpen,
         fetchTasks,
         createTask,
+        createTaskFast,
         updateTask,
         deleteTask,
+        deleteTaskFast,
         toggleSubtask,
         updatePosition,
         bulkUpdatePositions,
         addDependency,
         removeDependency,
+        updateGroupName,
+        updateSubtaskBoard,
         openModal,
         closeModal,
       }}
