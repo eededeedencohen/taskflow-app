@@ -1,0 +1,29 @@
+/* ═══════════════════════════════════════════
+   Subtask List
+   ═══════════════════════════════════════════ */
+
+.list {
+  background: var(--bg-input);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  overflow: hidden;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.empty {
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 0.8rem;
+  padding: 24px 16px;
+  background: var(--bg-input);
+  border: 1px dashed var(--border-medium);
+  border-radius: 12px;
+}
+
+.emptyIcon {
+  display: block;
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+  opacity: 0.4;
+}

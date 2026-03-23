@@ -1,0 +1,160 @@
+/* ═══════════════════════════════════════════
+   Subtask Item
+   ═══════════════════════════════════════════ */
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background 0.15s;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item:hover {
+  background: var(--bg-hover);
+}
+
+.itemCompleted {
+  opacity: 0.6;
+}
+
+/* Custom checkbox */
+.checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-medium);
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  background: transparent;
+  position: relative;
+}
+
+.checkbox:checked {
+  background: linear-gradient(135deg, var(--success), var(--success-light));
+  border-color: var(--success);
+}
+
+.checkbox:checked::after {
+  content: '✓';
+  color: white;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+.checkbox:hover {
+  border-color: var(--primary-light);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.nameCompleted {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.desc {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  margin-top: 1px;
+}
+
+.actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.item:hover .actions {
+  opacity: 1;
+}
+
+.actionBtn {
+  background: transparent;
+  border: none;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnEdit {
+  color: var(--text-muted);
+}
+
+.btnEdit:hover {
+  color: var(--primary-light);
+  background: rgba(var(--primary-rgb), 0.1);
+}
+
+.btnRemove {
+  color: var(--text-muted);
+}
+
+.btnRemove:hover {
+  color: var(--danger-light);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* Edit mode */
+.editFields {
+  flex: 1;
+  display: grid;
+  gap: 6px;
+}
+
+.editInput {
+  width: 100%;
+  background: var(--bg-primary) !important;
+  border: 1px solid var(--border-medium) !important;
+  color: var(--text-secondary);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+.editInput:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.15);
+}
+
+.btnSaveEdit {
+  color: var(--success-light);
+}
+
+.btnSaveEdit:hover {
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.btnCancelEdit {
+  color: var(--text-muted);
+}
+
+.btnCancelEdit:hover {
+  background: var(--btn-secondary-bg);
+}

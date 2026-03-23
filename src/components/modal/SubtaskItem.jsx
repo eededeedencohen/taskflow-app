@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import styles from './SubtaskItem.module.css';
 
 export default function SubtaskItem({ subtask, index, onToggle, onRemove, onEdit }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -20,65 +21,73 @@ export default function SubtaskItem({ subtask, index, onToggle, onRemove, onEdit
     setIsEditing(false);
   };
 
-  const itemStyle = {
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: '10px',
-    padding: '8px 5px',
-    borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
-  };
-
-  const btnStyle = {
-    background: 'transparent',
-    border: 'none',
-    fontSize: '1rem',
-    cursor: 'pointer',
-    padding: '0 6px',
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') handleSave();
+    if (e.key === 'Escape') handleCancel();
   };
 
   if (isEditing) {
     return (
-      <div style={itemStyle}>
+      <div className={styles.item}>
         <input
           type="checkbox"
+          className={styles.checkbox}
           checked={subtask.isCompleted}
           disabled
         />
-        <div style={{ flex: 1, display: 'grid', gap: '6px' }}>
+        <div className={styles.editFields}>
           <input
             type="text"
+            className={styles.editInput}
             value={editName}
             onChange={(e) => setEditName(e.target.value)}
+            onKeyDown={handleKeyDown}
             placeholder="שם תת-משימה"
-            style={{ width: '100%', background: '#0f172a', border: '1px solid rgba(255,255,255,0.2)', color: '#e2e8f0', borderRadius: '6px', padding: '6px 8px', fontSize: '0.85rem' }}
+            autoFocus
           />
           <input
             type="text"
+            className={styles.editInput}
             value={editDesc}
             onChange={(e) => setEditDesc(e.target.value)}
+            onKeyDown={handleKeyDown}
             placeholder="תיאור"
-            style={{ width: '100%', background: '#0f172a', border: '1px solid rgba(255,255,255,0.2)', color: '#e2e8f0', borderRadius: '6px', padding: '6px 8px', fontSize: '0.85rem' }}
           />
         </div>
-        <button onClick={handleSave} style={{ ...btnStyle, color: '#22c55e' }} title="שמירה">✔</button>
-        <button onClick={handleCancel} style={{ ...btnStyle, color: '#94a3b8' }} title="ביטול">↩</button>
+        <button onClick={handleSave} className={`${styles.actionBtn} ${styles.btnSaveEdit}`} title="שמירה">
+          <i className="fas fa-check"></i>
+        </button>
+        <button onClick={handleCancel} className={`${styles.actionBtn} ${styles.btnCancelEdit}`} title="ביטול">
+          <i className="fas fa-undo"></i>
+        </button>
       </div>
     );
   }
 
   return (
-    <div style={itemStyle}>
+    <div className={`${styles.item} ${subtask.isCompleted ? styles.itemCompleted : ''}`}>
       <input
         type="checkbox"
+        className={styles.checkbox}
         checked={subtask.isCompleted}
         onChange={() => onToggle(index)}
       />
-      <div style={{ flex: 1 }}>
-        <div style={{ fontSize: '0.9rem', color: '#e2e8f0', fontWeight: 500 }}>{subtask.name}</div>
-        <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{subtask.description || ''}</div>
+      <div className={styles.info}>
+        <div className={`${styles.name} ${subtask.isCompleted ? styles.nameCompleted : ''}`}>
+          {subtask.name}
+        </div>
+        {subtask.description && (
+          <div className={styles.desc}>{subtask.description}</div>
+        )}
       </div>
-      <button onClick={() => setIsEditing(true)} style={{ ...btnStyle, color: '#94a3b8' }} title="עריכה">✎</button>
-      <button onClick={() => onRemove(index)} style={{ ...btnStyle, color: '#f87171' }} title="מחיקה">×</button>
+      <div className={styles.actions}>
+        <button onClick={() => setIsEditing(true)} className={`${styles.actionBtn} ${styles.btnEdit}`} title="עריכה">
+          <i className="fas fa-pen-to-square"></i>
+        </button>
+        <button onClick={() => onRemove(index)} className={`${styles.actionBtn} ${styles.btnRemove}`} title="מחיקה">
+          <i className="fas fa-trash-alt"></i>
+        </button>
+      </div>
     </div>
   );
 }
