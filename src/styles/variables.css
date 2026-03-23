@@ -1,12 +1,142 @@
-:root {
-  --bg-dark: #0f172a;
+/* ═══════════════════════════════════════════
+   Theme System — Dark / Light / Midnight
+   ═══════════════════════════════════════════ */
+
+/* ── Dark (default) ── */
+:root,
+[data-theme="dark"] {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-surface: rgba(30, 41, 59, 0.7);
+  --bg-surface-solid: #1e293b;
+  --bg-input: rgba(0, 0, 0, 0.3);
+  --bg-input-focus: rgba(0, 0, 0, 0.5);
+  --bg-overlay: rgba(0, 0, 0, 0.7);
+  --bg-hover: rgba(255, 255, 255, 0.03);
+  --bg-tooltip: rgba(15, 23, 42, 0.98);
+
   --glass-bg: rgba(30, 41, 59, 0.9);
   --glass-border: rgba(255, 255, 255, 0.1);
-  --primary: #3b82f6;
-  --accent: #8b5cf6;
-  --text-main: #f8fafc;
+  --glass-shadow: rgba(0, 0, 0, 0.3);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #e2e8f0;
+  --text-tertiary: #cbd5e1;
   --text-muted: #94a3b8;
+  --text-faint: #64748b;
+  --text-dim: #475569;
+  --text-ghost: #334155;
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-light: rgba(255, 255, 255, 0.1);
+  --border-medium: rgba(255, 255, 255, 0.15);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  --btn-secondary-bg: rgba(255, 255, 255, 0.1);
+  --btn-secondary-border: rgba(255, 255, 255, 0.2);
+  --btn-secondary-hover: rgba(255, 255, 255, 0.2);
+  --btn-secondary-text: #ffffff;
+
+  --scrollbar-track: rgba(255, 255, 255, 0.05);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.2);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.3);
+
+  /* Status colors (same across all themes) */
+  --primary: #3b82f6;
+  --primary-light: #60a5fa;
+  --primary-dark: #2563eb;
+  --primary-rgb: 59, 130, 246;
+  --accent: #8b5cf6;
   --danger: #ef4444;
+  --danger-light: #f87171;
   --success: #22c55e;
+  --success-light: #4ade80;
   --warning: #f97316;
+  --warning-light: #fbbf24;
+  --yellow: #facc15;
+  --indigo: #6366f1;
+  --indigo-light: #a5b4fc;
+}
+
+/* ── Light ── */
+[data-theme="light"] {
+  --bg-primary: #f0f4f8;
+  --bg-secondary: #ffffff;
+  --bg-surface: rgba(255, 255, 255, 0.85);
+  --bg-surface-solid: #ffffff;
+  --bg-input: rgba(0, 0, 0, 0.04);
+  --bg-input-focus: rgba(0, 0, 0, 0.06);
+  --bg-overlay: rgba(0, 0, 0, 0.4);
+  --bg-hover: rgba(0, 0, 0, 0.03);
+  --bg-tooltip: rgba(255, 255, 255, 0.97);
+
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-shadow: rgba(0, 0, 0, 0.08);
+
+  --text-primary: #1e293b;
+  --text-secondary: #334155;
+  --text-tertiary: #475569;
+  --text-muted: #64748b;
+  --text-faint: #94a3b8;
+  --text-dim: #94a3b8;
+  --text-ghost: #cbd5e1;
+
+  --border-subtle: rgba(0, 0, 0, 0.04);
+  --border-light: rgba(0, 0, 0, 0.08);
+  --border-medium: rgba(0, 0, 0, 0.12);
+  --border-strong: rgba(0, 0, 0, 0.18);
+
+  --btn-secondary-bg: rgba(0, 0, 0, 0.05);
+  --btn-secondary-border: rgba(0, 0, 0, 0.12);
+  --btn-secondary-hover: rgba(0, 0, 0, 0.1);
+  --btn-secondary-text: #334155;
+
+  --scrollbar-track: rgba(0, 0, 0, 0.04);
+  --scrollbar-thumb: rgba(0, 0, 0, 0.15);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.25);
+}
+
+/* ── Midnight ── */
+[data-theme="midnight"] {
+  --bg-primary: #0a0e27;
+  --bg-secondary: #141836;
+  --bg-surface: rgba(20, 24, 54, 0.8);
+  --bg-surface-solid: #141836;
+  --bg-input: rgba(0, 0, 0, 0.35);
+  --bg-input-focus: rgba(0, 0, 0, 0.5);
+  --bg-overlay: rgba(0, 0, 0, 0.75);
+  --bg-hover: rgba(255, 255, 255, 0.03);
+  --bg-tooltip: rgba(10, 14, 39, 0.98);
+
+  --glass-bg: rgba(20, 24, 54, 0.9);
+  --glass-border: rgba(100, 120, 255, 0.1);
+  --glass-shadow: rgba(0, 0, 0, 0.4);
+
+  --text-primary: #e8eaf6;
+  --text-secondary: #c5cae9;
+  --text-tertiary: #9fa8da;
+  --text-muted: #7986cb;
+  --text-faint: #5c6bc0;
+  --text-dim: #3f51b5;
+  --text-ghost: #283593;
+
+  --border-subtle: rgba(100, 120, 255, 0.06);
+  --border-light: rgba(100, 120, 255, 0.1);
+  --border-medium: rgba(100, 120, 255, 0.15);
+  --border-strong: rgba(100, 120, 255, 0.2);
+
+  --btn-secondary-bg: rgba(100, 120, 255, 0.08);
+  --btn-secondary-border: rgba(100, 120, 255, 0.2);
+  --btn-secondary-hover: rgba(100, 120, 255, 0.15);
+  --btn-secondary-text: #c5cae9;
+
+  --scrollbar-track: rgba(100, 120, 255, 0.05);
+  --scrollbar-thumb: rgba(100, 120, 255, 0.15);
+  --scrollbar-thumb-hover: rgba(100, 120, 255, 0.25);
+
+  --primary: #5c6bc0;
+  --primary-light: #7986cb;
+  --primary-rgb: 92, 107, 192;
+  --accent: #9c27b0;
 }
