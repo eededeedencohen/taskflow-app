@@ -39,14 +39,16 @@ export default function ChatSection({ taskId }) {
 
   return (
     <div className={styles.chatSection}>
-      <label style={{ fontSize: '0.85rem', color: '#94a3b8', fontWeight: 500 }}>
+      <div className={styles.sectionHeader}>
+        <i className="fas fa-comments"></i>
         תגובות צוות
-      </label>
+        <div className={styles.sectionDivider} />
+      </div>
       <div className={styles.chatList}>
         {loading ? (
-          <div style={{ color: '#64748b', fontSize: '0.85rem' }}>טוען...</div>
+          <div className={styles.emptyState}>טוען...</div>
         ) : notes.length === 0 ? (
-          <div style={{ color: '#64748b', fontSize: '0.85rem' }}>אין תגובות</div>
+          <div className={styles.emptyState}>אין תגובות</div>
         ) : (
           notes.map((n) => (
             <div key={n._id} className={styles.chatMsg}>
@@ -63,7 +65,10 @@ export default function ChatSection({ taskId }) {
           onKeyDown={handleKeyDown}
           placeholder="כתוב תגובה..."
         />
-        <button className="btn-primary" onClick={handleSend}>שלח</button>
+        <button className={styles.btnSend} onClick={handleSend}>
+          <i className="fas fa-paper-plane" style={{ marginLeft: '4px' }}></i>
+          שלח
+        </button>
       </div>
     </div>
   );

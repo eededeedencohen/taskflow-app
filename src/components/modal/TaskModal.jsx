@@ -6,6 +6,13 @@ import SubtaskList from './SubtaskList';
 import ChatSection from './ChatSection';
 import styles from './TaskModal.module.css';
 
+const STATUS_META = {
+  Pending: { label: 'ממתין', color: '#6366f1' },
+  'In Progress': { label: 'בביצוע', color: '#f97316' },
+  Completed: { label: 'הושלם', color: '#22c55e' },
+  Stuck: { label: 'תקוע', color: '#ef4444' },
+};
+
 export default function TaskModal() {
   const { tasks, selectedTaskId, isModalOpen, closeModal, createTask, updateTask, deleteTask } = useTasks();
 
@@ -39,6 +46,12 @@ export default function TaskModal() {
   }, [isModalOpen, selectedTaskId, task, isNew]);
 
   if (!isModalOpen) return null;
+
+  const { total, done, progress } = (() => {
+    const t = subtasks.length;
+    const d = subtasks.filter((s) => s.isCompleted).length;
+    return { total: t, done: d, progress: t > 0 ? Math.round((d / t) * 100) : 0 };
+  })();
 
   const handleOverlayClick = (e) => {
     if (e.target === overlayRef.current) closeModal();
@@ -74,10 +87,9 @@ export default function TaskModal() {
     );
     setSubtasks(updated);
 
-    // Auto-update status
-    const { total, progress } = getTaskProgress({ subtasks: updated });
-    if (progress === 100 && total > 0) setStatus('Completed');
-    else if (progress > 0 && status !== 'Stuck') setStatus('In Progress');
+    const prog = getTaskProgress({ subtasks: updated });
+    if (prog.progress === 100 && prog.total > 0) setStatus('Completed');
+    else if (prog.progress > 0 && status !== 'Stuck') setStatus('In Progress');
   };
 
   const handleRemoveSubtask = (index) => {
@@ -100,7 +112,6 @@ export default function TaskModal() {
       return;
     }
 
-    // Check dependency validation for "In Progress"
     if (status === 'In Progress' && task) {
       const incompleteDeps = getIncompleteDependencies(task, tasks);
       if (incompleteDeps.length > 0) {
@@ -109,11 +120,10 @@ export default function TaskModal() {
       }
     }
 
-    // Auto-set status based on progress
     let finalStatus = status;
-    const { total, progress } = getTaskProgress({ subtasks });
-    if (progress === 100 && total > 0) finalStatus = 'Completed';
-    else if (progress > 0 && finalStatus !== 'Stuck') finalStatus = 'In Progress';
+    const prog = getTaskProgress({ subtasks });
+    if (prog.progress === 100 && prog.total > 0) finalStatus = 'Completed';
+    else if (prog.progress > 0 && finalStatus !== 'Stuck') finalStatus = 'In Progress';
 
     const taskData = {
       name: name.trim(),
@@ -141,7 +151,7 @@ export default function TaskModal() {
   };
 
   const handleDelete = async () => {
-    if (!confirm('למחוק?')) return;
+    if (!confirm('למחוק את המשימה?')) return;
     try {
       await deleteTask(selectedTaskId);
       closeModal();
@@ -153,29 +163,85 @@ export default function TaskModal() {
   return (
     <div className={styles.overlay} ref={overlayRef} onClick={handleOverlayClick}>
       <div className={styles.content} onClick={(e) => e.stopPropagation()}>
+        {/* Header */}
         <div className={styles.header}>
-          <h2>{isNew ? 'משימה חדשה' : `עריכה: ${task?.name || ''}`}</h2>
-          <button className={styles.closeBtn} onClick={closeModal}>&times;</button>
+          <div className={styles.headerInfo}>
+            <div className={`${styles.headerIcon} ${isNew ? styles.headerIconNew : styles.headerIconEdit}`}>
+              <i className={isNew ? 'fas fa-plus' : 'fas fa-pen'}></i>
+            </div>
+            <div>
+              <h2 className={styles.headerTitle}>
+                {isNew ? 'משימה חדשה' : task?.name || ''}
+              </h2>
+              {!isNew && (
+                <div className={styles.headerSubtitle}>
+                  עריכת משימה · {done}/{total} שלבים
+                </div>
+              )}
+            </div>
+          </div>
+          <button className={styles.closeBtn} onClick={closeModal}>
+            <i className="fas fa-times"></i>
+          </button>
         </div>
 
+        {/* Progress bar for edit mode */}
+        {!isNew && total > 0 && (
+          <div className={styles.progressSection}>
+            <div className={styles.progressHeader}>
+              <span className={styles.progressLabel}>התקדמות כללית</span>
+              <span className={styles.progressValue}>{progress}%</span>
+            </div>
+            <div className={styles.progressTrack}>
+              <div
+                className={`${styles.progressFill} ${progress === 100 ? styles.progressFillComplete : ''}`}
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* Body */}
         <div className={styles.body}>
-          <div className={styles.formGroup}>
-            <label>שם המשימה</label>
-            <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
+          {/* Basic Info */}
+          <div className={styles.section}>
+            <div className={styles.sectionHeader}>
+              <i className="fas fa-info-circle"></i>
+              פרטי משימה
+              <div className={styles.sectionDivider} />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>שם המשימה</label>
+              <input
+                type="text"
+                className={styles.nameInput}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="הזן שם משימה..."
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>תיאור</label>
+              <textarea
+                rows="3"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="פירוט המשימה, יעדים, הערות..."
+              />
+            </div>
           </div>
 
-          <div className={styles.formGroup}>
-            <label>פירוט / תיאור המשימה</label>
-            <textarea
-              rows="3"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="פירוט המשימה, יעדים, הערות..."
-            />
-          </div>
+          {/* Subtasks */}
+          <div className={styles.section}>
+            <div className={styles.sectionHeader}>
+              <i className="fas fa-list-check"></i>
+              שלבי ביצוע
+              {total > 0 && <span style={{ opacity: 0.6, fontWeight: 400 }}>({done}/{total})</span>}
+              <div className={styles.sectionDivider} />
+            </div>
 
-          <div className={styles.formGroup}>
-            <label>שלבי ביצוע (Subtasks)</label>
             <SubtaskList
               subtasks={subtasks}
               onToggle={handleToggleSubtask}
@@ -187,48 +253,75 @@ export default function TaskModal() {
                 type="text"
                 value={newSubName}
                 onChange={(e) => setNewSubName(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleAddSubtask()}
                 placeholder="שם תת-משימה"
               />
               <input
                 type="text"
                 value={newSubDesc}
                 onChange={(e) => setNewSubDesc(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleAddSubtask()}
                 placeholder="תיאור קצר (אופציונלי)"
               />
               <button className={styles.btnAddSubtask} onClick={handleAddSubtask}>
-                הוסף תת-משימה
+                <i className="fas fa-plus" style={{ marginLeft: '4px' }}></i>
+                הוסף
               </button>
             </div>
           </div>
 
-          <div className={styles.formRow}>
-            <div className={styles.formGroup}>
-              <label>סטטוס</label>
-              <select value={status} onChange={(e) => setStatus(e.target.value)}>
-                <option value="Pending">ממתין</option>
-                <option value="In Progress">בביצוע</option>
-                <option value="Completed">הושלם</option>
-                <option value="Stuck">תקוע</option>
-              </select>
+          {/* Status & Deadline */}
+          <div className={styles.section}>
+            <div className={styles.sectionHeader}>
+              <i className="fas fa-sliders"></i>
+              הגדרות
+              <div className={styles.sectionDivider} />
             </div>
-            <div className={styles.formGroup}>
-              <label>דד-ליין</label>
-              <input
-                type="date"
-                value={deadline}
-                onChange={(e) => setDeadline(e.target.value)}
-              />
+
+            <div className={styles.formRow}>
+              <div className={styles.formGroup}>
+                <label>סטטוס</label>
+                <div className={styles.statusWrapper}>
+                  <span
+                    className={styles.statusDot}
+                    style={{ background: STATUS_META[status]?.color || '#6366f1' }}
+                  />
+                  <select value={status} onChange={(e) => setStatus(e.target.value)}>
+                    {Object.entries(STATUS_META).map(([val, meta]) => (
+                      <option key={val} value={val}>{meta.label}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div className={styles.formGroup}>
+                <label>דד-ליין</label>
+                <input
+                  type="date"
+                  value={deadline}
+                  onChange={(e) => setDeadline(e.target.value)}
+                />
+              </div>
             </div>
           </div>
 
+          {/* Chat / Notes */}
           {!isNew && task && <ChatSection taskId={task._id} />}
         </div>
 
+        {/* Footer */}
         <div className={styles.footer}>
           {!isNew && (
-            <button className="btn-danger" onClick={handleDelete}>מחק</button>
+            <button className={styles.btnDelete} onClick={handleDelete}>
+              <i className="fas fa-trash-alt"></i>
+              מחק
+            </button>
           )}
-          <button className="btn-primary" onClick={handleSave}>שמור</button>
+          <div className={styles.footerActions}>
+            <button className={styles.btnSave} onClick={handleSave}>
+              <i className="fas fa-check"></i>
+              {isNew ? 'צור משימה' : 'שמור שינויים'}
+            </button>
+          </div>
         </div>
       </div>
     </div>
