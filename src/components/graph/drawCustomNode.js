@@ -1,6 +1,6 @@
 /**
  * Custom Canvas node renderer for vis-network.
- * Ported from the original dashboard.js drawCustomNode function.
+ * Reads theme colors from CSS variables for theme support.
  */
 
 function roundRect(ctx, x, y, w, h, r) {
@@ -17,9 +17,19 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
+function getCSSVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
 export default function drawCustomNode(ctx, x, y, selected, hover, task) {
   const width = 240;
   const height = 140;
+
+  // Read theme colors from CSS variables
+  const nodeBg = getCSSVar('--bg-primary') || '#0f172a';
+  const textPrimary = getCSSVar('--text-primary') || '#ffffff';
+  const textMuted = getCSSVar('--text-muted') || '#94a3b8';
+  const textTertiary = getCSSVar('--text-tertiary') || '#cbd5e1';
 
   // Calculate progress
   const subs = task.subtasks || [];
@@ -50,25 +60,21 @@ export default function drawCustomNode(ctx, x, y, selected, hover, task) {
   }
 
   // Colors by status
-  let bgColor, borderColor, progressColor;
+  let borderColor, progressColor;
   switch (task.status) {
     case 'Completed':
-      bgColor = '#0f172a';
       borderColor = '#22c55e';
       progressColor = '#22c55e';
       break;
     case 'In Progress':
-      bgColor = '#0f172a';
       borderColor = '#f97316';
       progressColor = '#f97316';
       break;
     case 'Stuck':
-      bgColor = '#0f172a';
       borderColor = '#ef4444';
       progressColor = '#ef4444';
       break;
     default:
-      bgColor = '#0f172a';
       borderColor = '#6366f1';
       progressColor = '#6366f1';
   }
@@ -81,8 +87,8 @@ export default function drawCustomNode(ctx, x, y, selected, hover, task) {
   }
 
   // Background
-  ctx.fillStyle = bgColor;
-  ctx.strokeStyle = selected ? '#ffffff' : borderColor;
+  ctx.fillStyle = nodeBg;
+  ctx.strokeStyle = selected ? textPrimary : borderColor;
   ctx.lineWidth = selected ? 3 : 2;
   roundRect(ctx, x - width / 2, y - height / 2, width, height, 12);
   ctx.fill();
@@ -93,7 +99,7 @@ export default function drawCustomNode(ctx, x, y, selected, hover, task) {
   ctx.shadowBlur = 0;
 
   // Title
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = textPrimary;
   ctx.font = 'bold 16px Segoe UI, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
@@ -124,7 +130,7 @@ export default function drawCustomNode(ctx, x, y, selected, hover, task) {
     const barX = x - barWidth / 2;
 
     // Background
-    ctx.fillStyle = 'rgba(255,255,255,0.1)';
+    ctx.fillStyle = 'rgba(128,128,128,0.2)';
     roundRect(ctx, barX, barY, barWidth, barHeight, 4);
     ctx.fill();
 
@@ -135,14 +141,14 @@ export default function drawCustomNode(ctx, x, y, selected, hover, task) {
     ctx.fill();
 
     // Counter
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = textMuted;
     ctx.font = '12px Segoe UI';
     ctx.fillText(`${done}/${total}`, x, barY + 15);
   }
 
   // Date at bottom
   if (dateText) {
-    ctx.fillStyle = '#cbd5e1';
+    ctx.fillStyle = textTertiary;
     ctx.font = '13px Segoe UI';
     ctx.fillText(`${daysText} | ${dateText}`, x, y + height / 2 - 25);
   }

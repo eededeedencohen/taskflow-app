@@ -29,6 +29,11 @@ export const toggleSubtask = async (taskId, subtaskId) => {
   return res.data.data.task;
 };
 
+export const updateSubtaskBoard = async (taskId, subtaskId, data) => {
+  const res = await api.patch(`/tasks/${taskId}/subtasks/${subtaskId}/board`, data);
+  return res.data.data.task;
+};
+
 export const updatePosition = async (taskId, x, y) => {
   const res = await api.patch(`/tasks/${taskId}/position`, { x, y });
   return res.data.data.task;
@@ -36,6 +41,10 @@ export const updatePosition = async (taskId, x, y) => {
 
 export const bulkUpdatePositions = async (positions) => {
   await api.post('/tasks/positions', { positions });
+};
+
+export const bulkUpdateGroupNames = async (taskIds, groupName) => {
+  await api.post('/tasks/group-names', { taskIds, groupName });
 };
 
 export const addDependency = async (taskId, dependencyId) => {
